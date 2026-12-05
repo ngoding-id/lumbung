@@ -1,0 +1,4 @@
+[python-bsdiff4]
+source = "github"
+github = "ilanschnell/bsdiff4"
+use_max_tag = true

@@ -132,10 +132,36 @@ jobs:
         if: steps.detect.outputs.built_any == 'true'
         run: |
           mkdir -p output
-          # Order packages so dependencies build first (e.g., scenefx0.5 before mangowm-git)
+
+          # Order packages so dependencies build first
           build_list="${{ steps.detect.outputs.pkgs_to_build }}"
-          if echo "$build_list" | grep -qw "scenefx0.5" && echo "$build_list" | grep -qw "mangowm-git"; then
-            build_list="$(echo "$build_list" | sed -E 's/\bscenefx0.5\b//g; s/\bmangowm-git\b/scenefx0.5 mangowm-git/g' | tr -s ' ' | sed 's/^ //;s/ $//')"
+
+          if [[ -n "$build_list" ]]; then
+            read -ra pkgs <<< "$build_list"
+
+            # Define dependency edges: "dependency dependent"
+            edges=(
+              "scenefx0.5 mangowm-git"
+              "python-libloot amethyst-mod-manager"
+              "python-bsdiff4 amethyst-mod-manager"
+            )
+
+            build_list=$(
+              {
+                # Self-edges ensure every package in build_list appears in output
+                for p in "${pkgs[@]}"; do
+                  echo "$p $p"
+                done
+
+                # Only include dependency edges where both packages are being built
+                for edge in "${edges[@]}"; do
+                  read -r dep target <<< "$edge"
+                  if [[ " ${pkgs[*]} " == *" $dep "* && " ${pkgs[*]} " == *" $target "* ]]; then
+                    echo "$dep $target"
+                  fi
+                done
+              } | tsort | tr '\n' ' ' | sed 's/ $//'
+            )
           fi
 
           for pkg_dir in $build_list; do

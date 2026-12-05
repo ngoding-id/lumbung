@@ -1,0 +1,5 @@
+[python-libloot]
+source = "github"
+github = "loot/libloot"
+use_max_tag = true
+prefix = "v"
