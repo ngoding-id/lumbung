@@ -1,6 +1,6 @@
 pkgbase = teclas
 	pkgdesc = A typing tutor application built with GTK4, Rust, and Adwaita
-	pkgver = 3.1.1
+	pkgver = 3.2.0
 	pkgrel = 1
 	url = https://github.com/nacho/teclas
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = teclas
 	provides = mecalin
 	conflicts = mecalin
 	replaces = mecalin
-	source = teclas-3.1.1.tar.gz::https://github.com/nacho/teclas/archive/refs/tags/v3.1.1.tar.gz
-	sha256sums = 2d98e3eb3970f3da29397fa705738f51d1437e0ee0f97e1d18be9c6b68803ce7
+	source = teclas-3.2.0.tar.gz::https://github.com/nacho/teclas/archive/refs/tags/v3.2.0.tar.gz
+	sha256sums = c0c7102444ec27985dfa0edf02e243af07636ded8715d9320440dc3d224761f8
 
 pkgname = teclas
