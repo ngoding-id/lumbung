@@ -1,0 +1,5 @@
+[sonora]
+source = "github"
+github = "sonorahq/sonora"
+use_max_tag = true
+prefix = "v"
