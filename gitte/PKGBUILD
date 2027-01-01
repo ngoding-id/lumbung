@@ -19,7 +19,6 @@ depends=(
 	'libadwaita'
 	'libgcc'
 	'libgit2'
-	'libssh2'
 	'openssl'
 	'pango'
 	'xz'
@@ -31,7 +30,6 @@ sha256sums=('ebe53fbf20be0837c13a3266075d77a5a7b257ca4aecf13683cbb7040ebe2ce1')
 
 build() {
 	export CFLAGS+=" -ffat-lto-objects"
-	export LIBSSH2_SYS_USE_PKG_CONFIG=1
 	meson setup --prefix=/usr --libexecdir=lib --buildtype=release build "${_srcname}"
 	meson compile -C build
 }

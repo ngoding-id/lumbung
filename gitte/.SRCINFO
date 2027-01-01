@@ -21,7 +21,6 @@ pkgbase = gitte
 	depends = libadwaita
 	depends = libgcc
 	depends = libgit2
-	depends = libssh2
 	depends = openssl
 	depends = pango
 	depends = xz
