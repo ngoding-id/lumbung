@@ -1,0 +1,4 @@
+[pollen-gite]
+source = "aur"
+aur = "pollen-git"
+strip_release = true
